@@ -1,9 +1,11 @@
+
 import { useEffect, useState } from "react";
 
 import Header from "./components/Header";
 import StateCard from "./components/StateCard";
 import UserForm from "./components/UserForm";
 import UserTable from "./components/UserTable";
+import LoginPage from "./components/LoginPage";
 
 import "./App.css";
 
@@ -103,12 +105,23 @@ function App() {
 
   return (
     <div className="app">
+
+      {/* Login Page */}
+      <LoginPage />
+
+      {/* Sidebar and Dashboard Layout */}
       <aside className="sidebar" aria-label="Main navigation">
         <div className="sidebar-brand">Workspace</div>
+
         <nav className="sidebar-nav">
-          <a className="nav-link active" href="#dashboard" aria-current="page">
+          <a
+            className="nav-link active"
+            href="#dashboard"
+            aria-current="page"
+          >
             <span aria-hidden="true">▦</span> Dashboard
           </a>
+
           <a className="nav-link" href="#users">
             <span aria-hidden="true">♙</span> Users
           </a>
@@ -116,72 +129,77 @@ function App() {
       </aside>
 
       <div className="app-main">
+
         <Header />
 
-      <main className="dashboard" id="dashboard">
+        <main className="dashboard" id="dashboard">
 
-        <h2>Dashboard Overview</h2>
+          <h2>Dashboard Overview</h2>
 
-        {/* Summary cards */}
-        <div className="stats-container">
+          {/* Summary cards */}
+          <div className="stats-container">
 
-          <StateCard
-            title="Total Users"
-            value={totalUsers}
-          />
-
-          <StateCard
-            title="Active Users"
-            value={activeUsers}
-          />
-
-          <StateCard
-            title="Inactive Users"
-            value={inactiveUsers}
-          />
-
-        </div>
-
-        {/* Add user form */}
-        <section className="section" id="users">
-          <h2>Add New User</h2>
-
-          <UserForm onAddUser={addUser} />
-        </section>
-
-        {/* Search and filter */}
-        <section className="section">
-
-          <div className="filter-container">
-
-            <input
-              type="text"
-              placeholder="Search by name or email"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+            <StateCard
+              title="Total Users"
+              value={totalUsers}
             />
 
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-            >
-              <option value="All">All Users</option>
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
+            <StateCard
+              title="Active Users"
+              value={activeUsers}
+            />
+
+            <StateCard
+              title="Inactive Users"
+              value={inactiveUsers}
+            />
 
           </div>
 
-          <UserTable
-            users={filteredUsers}
-            onDeleteUser={deleteUser}
-            onToggleStatus={toggleStatus}
-          />
+          {/* Add user form */}
+          <section className="section" id="users">
 
-        </section>
+            <h2>Add New User</h2>
 
-      </main>
+            <UserForm onAddUser={addUser} />
+
+          </section>
+
+          {/* Search and filter */}
+          <section className="section">
+
+            <div className="filter-container">
+
+              <input
+                type="text"
+                placeholder="Search by name or email"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="All">All Users</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+
+            </div>
+
+            <UserTable
+              users={filteredUsers}
+              onDeleteUser={deleteUser}
+              onToggleStatus={toggleStatus}
+            />
+
+          </section>
+
+        </main>
+
       </div>
+
     </div>
   );
 }
