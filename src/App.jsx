@@ -6,6 +6,7 @@ import UserForm from "./components/UserForm";
 import UserTable from "./components/UserTable";
 
 import "./App.css";
+import LoginPage from "./components/LoginPage";
 
 // Initial sample data
 const initialUsers = [
@@ -103,7 +104,7 @@ function App() {
 
   return (
     <div className="app">
-
+       <LoginPage /> 
       <Header />
 
       <main className="dashboard">
