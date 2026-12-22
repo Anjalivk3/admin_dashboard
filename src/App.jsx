@@ -105,10 +105,7 @@ function App() {
 
   return (
     <div className="app">
-
-      {/* Login Page */}
-      <LoginPage />
-
+      
       {/* Sidebar and Dashboard Layout */}
       <aside className="sidebar" aria-label="Main navigation">
         <div className="sidebar-brand">Workspace</div>
@@ -131,6 +128,8 @@ function App() {
       <div className="app-main">
 
         <Header />
+        {/* Login Page */}
+      <LoginPage />
 
         <main className="dashboard" id="dashboard">
 
