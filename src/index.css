@@ -1,0 +1,12 @@
+/* Apply basic styles to the entire application */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #1e293b;
+}
