@@ -8,6 +8,7 @@ import UserTable from "./components/UserTable";
 import LoginPage from "./components/LoginPage";
 
 import "./App.css";
+import Footer from "./components/Footer";
 
 // Initial sample data
 const initialUsers = [
@@ -198,6 +199,7 @@ function App() {
         </main>
 
       </div>
+      <Footer />
 
     </div>
   );
