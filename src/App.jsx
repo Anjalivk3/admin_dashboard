@@ -103,10 +103,22 @@ function App() {
 
   return (
     <div className="app">
+      <aside className="sidebar" aria-label="Main navigation">
+        <div className="sidebar-brand">Workspace</div>
+        <nav className="sidebar-nav">
+          <a className="nav-link active" href="#dashboard" aria-current="page">
+            <span aria-hidden="true">▦</span> Dashboard
+          </a>
+          <a className="nav-link" href="#users">
+            <span aria-hidden="true">♙</span> Users
+          </a>
+        </nav>
+      </aside>
 
-      <Header />
+      <div className="app-main">
+        <Header />
 
-      <main className="dashboard">
+      <main className="dashboard" id="dashboard">
 
         <h2>Dashboard Overview</h2>
 
@@ -131,7 +143,7 @@ function App() {
         </div>
 
         {/* Add user form */}
-        <section className="section">
+        <section className="section" id="users">
           <h2>Add New User</h2>
 
           <UserForm onAddUser={addUser} />
@@ -169,7 +181,7 @@ function App() {
         </section>
 
       </main>
-
+      </div>
     </div>
   );
 }
